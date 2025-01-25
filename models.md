@@ -1,0 +1,11 @@
+Each model is described by a function that contains one or more differential equations.
+
+The input must follow the pattern `(𝑑𝑥,𝑥,𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠,𝑡)`.
+
+`𝑥` it is a vector of concentrations (each item a reagent).
+
+`𝑑𝑥` is a vector with the same length as `𝑥`, which stores the derivatives of each concentration in `𝑥`, in the same order (if `𝑥=[𝑎;𝑏;𝑝;𝑞]`, then `𝑑𝑥=[𝑑𝑎;𝑑𝑏;𝑑𝑝;𝑑𝑞]`).
+
+`𝑝𝑎𝑟𝑎𝑚𝑒𝑡𝑒𝑟𝑠` is a vector with all the parameters used in the model. If fixed parameters are used in conjunction with those that are to be optimized, the fixed parameters should always precede the optimizable ones. If one wishes to optimize `𝑉𝑚𝑎𝑥` (maximum reaction speed, which exists in all models of enzyme kinetics), it must come in the penultimate position, followed by the amount of enzyme. Finally, if the model involves reactions with more than one enzyme, note that it is only possible to optimize one maximum speed, since optimizing multiple speeds at the same time leads to a problem with infinite solutions. For a very complete example, see the `rhe22_2enz` model: it includes two enzymes in series with two substrates and two products each, represented by the Reversible Hill Equation. There are three interfaces for the model, which only reorganize the order of the parameters, representing the cases in which one enzyme is known and it is desired to estimate the parameters of the other, and also one in which one wants to infer the parameters of both enzymes. In the latter case, it is necessary to adopt simplifying hypotheses, such as supposing that the quantity of one of them is always known (`enz2` in the example), and that both have the same `𝑉𝑚𝑎𝑥` (one could also assume a fixed value for `𝑉𝑚𝑎𝑥` for one of them).
+
+`𝑡` represents the time points of the simulation. Generally in kinetic models, the speed of the reaction is not time-dependent, but it is a mandatory field for the fitting function, and can be useful if the model includes the phenomenon of enzyme degradation *during* the experiment, for example, where it could be multiplied by a decreasing exponential, representing the fact that there is less and less active enzyme as the experiment proceeds. This is particularly important for enzymes that display high instability under the conditions of the experiment.
